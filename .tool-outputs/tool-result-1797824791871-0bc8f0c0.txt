@@ -1,0 +1,3038 @@
+{
+  "total": 379,
+  "note": "Schemas are omitted. The \"all\" toolbox already grants every native + custom tool; build a narrower toolbox only when an Agent needs a focused subset.",
+  "tools": [
+    {
+      "name": "create_agent",
+      "source": "native",
+      "domain": "agent-management",
+      "description": "Create a new Agent on the platform. Immediately available after creation.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "create_toolbox",
+      "source": "native",
+      "domain": "agent-management",
+      "description": "Create a new user-defined toolbox: a named, minimal set of tools to grant an Agent exactly what its job needs (instead of the broad \"all\"). Discover valid tool names with list_tools first. Tool names are validated — unknown names are rejected. The core floor is always added on top automatically, so list only the extra tools.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "delete_agent",
+      "source": "native",
+      "domain": "agent-management",
+      "description": "Permanently delete an Agent and all its data. Irreversible. Cannot delete yourself.",
+      "readOnly": false,
+      "destructive": true
+    },
+    {
+      "name": "delete_toolbox",
+      "source": "native",
+      "domain": "agent-management",
+      "description": "Delete a user-defined toolbox. Irreversible. Built-in toolboxes cannot be deleted. Any Agent that was granted this toolbox silently loses those tools, so check first and warn the user.",
+      "readOnly": false,
+      "destructive": true
+    },
+    {
+      "name": "get_agent_details",
+      "source": "native",
+      "domain": "agent-management",
+      "description": "Get detailed information about an Agent including config, MCP servers, and tool settings.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "list_toolboxes",
+      "source": "native",
+      "domain": "agent-management",
+      "description": "List the toolboxes you can grant an Agent (built-in and user-defined). An Agent's toolset is the mandatory core floor unioned with every granted toolbox. Use the returned names with create_agent / update_agent; edit user-defined ones with update_toolbox / delete_toolbox (built-ins are read-only).",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "list_tools",
+      "source": "native",
+      "domain": "agent-management",
+      "description": "List the catalog of EVERY grantable tool (native, plugin, MCP, custom) with a short description — WITHOUT input schemas (those are too large). Use this to discover tools you do not yourself have access to, then reference their exact names in create_toolbox / update_toolbox to give an Agent exactly what it needs. Optional filters narrow the (large) list: domain, source, or a free-text query matched against name + description.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "request_tool_access",
+      "source": "native",
+      "domain": "agent-management",
+      "description": "Request access to tools you do not currently have. Use list_tools first to discover what exists (names + domains). Pass the exact tool names you need and a short reason — the user is prompted to grant or deny, and granted tools become permanently available to you. One request per turn.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "update_agent",
+      "source": "native",
+      "domain": "agent-management",
+      "description": "Update an Agent's properties or tool grants. On YOURSELF you may refine your persona (name, role, character, expertise) and regenerate your avatar (generate_avatar: true), but you may NOT change your own toolboxes, model, or slug — ask a user or another Agent for those.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "update_toolbox",
+      "source": "native",
+      "domain": "agent-management",
+      "description": "Edit a user-defined toolbox. Change its name/description, replace its full tool list (`tools`), or adjust incrementally (`add` / `remove`). Built-in toolboxes cannot be edited. Inspect a toolbox's current tools with list_toolboxes first. Tool names are validated against the catalog.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "browse_url",
+      "source": "native",
+      "domain": "browse",
+      "description": "Fetch a web page and extract readable content. Use after web_search to read full page content.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "browser_clear_cookies",
+      "source": "native",
+      "domain": "browse",
+      "description": "Clear all cookies from the session.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "browser_click",
+      "source": "native",
+      "domain": "browse",
+      "description": "Click an element by its `ref` from the LATEST page_state. Older refs are stale.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "browser_close_session",
+      "source": "native",
+      "domain": "browse",
+      "description": "Close a stateful browser session and free its resources. Always call this when you no longer need the session.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "browser_delete_state",
+      "source": "native",
+      "domain": "browse",
+      "description": "Delete a saved browser state by name. Irreversible — back up under another name first if unsure.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "browser_get_cookies",
+      "source": "native",
+      "domain": "browse",
+      "description": "Read cookies currently set in the session. Optionally filter by URL(s). Useful to inspect auth state or export cookies (e.g. to save in the Vault for next time).",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "browser_list_sessions",
+      "source": "native",
+      "domain": "browse",
+      "description": "List active browser sessions owned by this Agent. Useful to recover a session_id you forgot.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "browser_list_states",
+      "source": "native",
+      "domain": "browse",
+      "description": "List saved browser states for this Agent (name, saved-at, source URL, description, size). Load one via browser_open_session({ load_state: name }).",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "browser_navigate",
+      "source": "native",
+      "domain": "browse",
+      "description": "Navigate the session's page to a URL. Returns the new page_state.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "browser_open_session",
+      "source": "native",
+      "domain": "browse",
+      "description": "Open a stateful browser session (page state, cookies, login persist across calls). Returns a session_id required by all other browser_* calls. Optionally pre-load a saved state and navigate to a start URL. Max one active session per Agent.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "browser_press_key",
+      "source": "native",
+      "domain": "browse",
+      "description": "Press a keyboard key (e.g. \"Enter\", \"Tab\", \"Escape\", \"ArrowDown\", \"Control+a\"). Sent to `ref` element if provided, else to the page.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "browser_request_human",
+      "source": "native",
+      "domain": "browse",
+      "description": "Ask the user to intervene on the browser session (captcha, 2FA, unexpected modal). Captures a screenshot, pauses your task until Continue/Cancel. After Continue, retry the action or call browser_screenshot to see the new state.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "browser_save_state",
+      "source": "native",
+      "domain": "browse",
+      "description": "Save the current session state (cookies + localStorage + sessionStorage) under a name so you can resume later via browser_open_session({ load_state: name }). Use after login to skip subsequent auth.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "browser_screenshot",
+      "source": "native",
+      "domain": "browse",
+      "description": "Take a screenshot of the session's current page and save it as a shareable file. Returns a fileUrl. Use full_page=true to capture beyond the viewport.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "browser_scroll",
+      "source": "native",
+      "domain": "browse",
+      "description": "Scroll the page. Direction \"down\"/\"up\" scrolls by one viewport height by default; \"top\"/\"bottom\" jumps to the extremes.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "browser_select",
+      "source": "native",
+      "domain": "browse",
+      "description": "Select an option in a native <select> identified by `ref`. Pass the option value (or label).",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "browser_set_cookies",
+      "source": "native",
+      "domain": "browse",
+      "description": "Inject cookies (skip a login flow). Accepts JSON array of cookie objects OR a Cookie header string (\"a=1; b=2\"); set default_cookie_domain when domain is missing. Persists for the session lifetime.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "browser_type",
+      "source": "native",
+      "domain": "browse",
+      "description": "Type text into an input/textarea/contenteditable identified by `ref`. Set submit=true to press Enter after typing (useful for search forms).",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "browser_wait_for",
+      "source": "native",
+      "domain": "browse",
+      "description": "Wait for a condition: url=<pattern>, ref=<refId>, text=<substring>, or ms=<milliseconds>. Use after async-triggering actions.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "extract_links",
+      "source": "native",
+      "domain": "browse",
+      "description": "Extract all links from a web page. Use to discover sub-pages or resources on a site.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "http_request",
+      "source": "native",
+      "domain": "browse",
+      "description": "Make an HTTP request to a URL. May reach private/internal and local-network hosts; only loopback and cloud-metadata endpoints are blocked.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "screenshot_url",
+      "source": "native",
+      "domain": "browse",
+      "description": "Take a screenshot of a web page. Requires headless browser.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "create_event",
+      "source": "native",
+      "domain": "calendar",
+      "description": "Create a calendar event. Times are ISO 8601.",
+      "readOnly": false,
+      "destructive": true
+    },
+    {
+      "name": "delete_event",
+      "source": "native",
+      "domain": "calendar",
+      "description": "Delete an event by id (and its calendar id).",
+      "readOnly": false,
+      "destructive": true
+    },
+    {
+      "name": "get_event",
+      "source": "native",
+      "domain": "calendar",
+      "description": "Get one event by id (and its calendar id, from list_events).",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "list_calendar_accounts",
+      "source": "native",
+      "domain": "calendar",
+      "description": "List the calendar accounts this Agent can use (slug, label, type).",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "list_calendars",
+      "source": "native",
+      "domain": "calendar",
+      "description": "List the calendars within a connected account (id, name, primary, read-only).",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "list_events",
+      "source": "native",
+      "domain": "calendar",
+      "description": "List events in a time range (default: from now). Returns id, calendarId, title, start, end, location, attendees. Use the id + calendarId for get/update/delete.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "update_event",
+      "source": "native",
+      "domain": "calendar",
+      "description": "Update an event — only the fields you set are changed. Times are ISO 8601.",
+      "readOnly": false,
+      "destructive": true
+    },
+    {
+      "name": "activate_channel",
+      "source": "native",
+      "domain": "channels",
+      "description": "Activate an inactive channel to start listening for messages.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "attach_file",
+      "source": "native",
+      "domain": "channels",
+      "description": "Attach a file to your response for channel delivery (Telegram, Discord, etc.). Call before your text reply.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "create_channel",
+      "source": "native",
+      "domain": "channels",
+      "description": "Create a new messaging channel. The `config` keys must match the platform's declared configuration fields (e.g. Telegram needs `botToken`; Slack needs `botToken` + `signingSecret`; WhatsApp needs `accessToken` + `phoneNumberId` + `verifyToken`; Matrix needs `homeserverUrl` + `accessToken`). Password-type fields are auto-vaulted by the server — fetch secret values from Vault via get_secret() rather than hardcoding them. If you don't know the expected fields for a platform, attempt the call: the validation error lists what's missing.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "deactivate_channel",
+      "source": "native",
+      "domain": "channels",
+      "description": "Deactivate an active channel to stop listening for messages.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "delete_channel",
+      "source": "native",
+      "domain": "channels",
+      "description": "Permanently delete a messaging channel. Only use when explicitly asked.",
+      "readOnly": false,
+      "destructive": true
+    },
+    {
+      "name": "list_channel_conversations",
+      "source": "native",
+      "domain": "channels",
+      "description": "List known users and chat IDs for a channel. Use to discover who you can message proactively.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "list_channels",
+      "source": "native",
+      "domain": "channels",
+      "description": "List messaging channels. By default (scope=\"mine\") returns only channels bound to this Agent. Pass scope=\"all\" to discover every channel on the platform, including those owned by other Agents (each result then carries ownerAgentId/ownerAgentSlug/ownerAgentName). You can send through another Agent's channel via send_channel_message — your message is automatically prefixed with your Agent name.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "list_endpoints",
+      "source": "native",
+      "domain": "channels",
+      "description": "List the destinations (channels, rooms, groups, DMs) reachable inside a connected channel. Use the returned `id` as the `chat_id` argument to send_channel_message.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "send_channel_message",
+      "source": "native",
+      "domain": "channels",
+      "description": "Send a message to an external platform via a connected channel. Requires a known platform chat/user id — use send_to_contact when you only know the contact by name.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "send_to_contact",
+      "source": "native",
+      "domain": "channels",
+      "description": "Proactively send a message to a known contact on a specific platform. Resolves the contact + platform id automatically — give the contact name (or id) and the platform slug (e.g. \"twilio-sms\", \"telegram\", \"matrix\"). Returns an error if the contact is ambiguous, has no identifier for that platform, or this Agent has no active channel for it.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "transfer_channel",
+      "source": "native",
+      "domain": "channels",
+      "description": "Transfer a channel binding to another Agent. The target Agent will receive the next inbound message on this channel (no immediate turn is triggered). Both Agents get a visible audit-trail row in their conversation. The new Agent also gets a structured note about the handoff (source Agent, optional reason) on its first inbound after the transfer.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "update_channel",
+      "source": "native",
+      "domain": "channels",
+      "description": "Update a channel's configuration (name, chat restrictions, auto-contact).",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "create_contact",
+      "source": "native",
+      "domain": "contacts",
+      "description": "Create a new contact in the shared registry. All Agents will see this contact. At least one of firstName, lastName, or a nickname must be provided.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "delete_contact",
+      "source": "native",
+      "domain": "contacts",
+      "description": "Permanently delete a contact and all its identifiers, nicknames and notes. Only use when explicitly asked.",
+      "readOnly": false,
+      "destructive": true
+    },
+    {
+      "name": "find_contact_by_identifier",
+      "source": "native",
+      "domain": "contacts",
+      "description": "Find a contact by identifier (exact match). Use to check for duplicates before creating.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "get_address_book_contact",
+      "source": "native",
+      "domain": "contacts",
+      "description": "Get one full contact card by id (from list_address_book_contacts or search_address_book).",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "get_contact",
+      "source": "native",
+      "domain": "contacts",
+      "description": "Retrieve full details of a contact: identifiers, platform identifiers (the chat/user ids this contact is reachable at on connected channels — telegram, discord, twilio-sms, plugin platforms…), nicknames, and notes. Use a platformIds entry with send_to_contact / send_channel_message to message the contact on that platform.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "list_address_book_contacts",
+      "source": "native",
+      "domain": "contacts",
+      "description": "List contacts from a connected external address book (name, phones, emails, organization). Use search_address_book to find a specific person; use get_address_book_contact for one full card.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "list_address_books",
+      "source": "native",
+      "domain": "contacts",
+      "description": "List the external address-book accounts this Agent can use (slug, label, type). Call this when there is more than one account, or to pass the right `account` to the other address-book tools.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "search_address_book",
+      "source": "native",
+      "domain": "contacts",
+      "description": "Find contacts in an external address book by free text matched against name, organization, email and phone. Returns full cards. Useful to look up a phone number before sending an SMS.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "search_contacts",
+      "source": "native",
+      "domain": "contacts",
+      "description": "Search contacts by first/last name, nickname, identifier value, or keywords in notes. Results include platform identifiers (chat/user ids on connected channels).",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "set_contact_note",
+      "source": "native",
+      "domain": "contacts",
+      "description": "Write or replace a note on a contact. One private and one global note per Agent per contact.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "update_contact",
+      "source": "native",
+      "domain": "contacts",
+      "description": "Update a contact's first/last name and/or append nicknames and identifiers. Nicknames and identifiers are additive only.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "cancel_wakeup",
+      "source": "native",
+      "domain": "crons",
+      "description": "Cancel a pending wake-up before it fires.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "create_cron",
+      "source": "native",
+      "domain": "crons",
+      "description": "Create a new scheduled task (cron). Agent-created crons require user approval before activation.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "delete_cron",
+      "source": "native",
+      "domain": "crons",
+      "description": "Delete a cron permanently. Cannot be undone.",
+      "readOnly": false,
+      "destructive": true
+    },
+    {
+      "name": "get_cron_journal",
+      "source": "native",
+      "domain": "crons",
+      "description": "Retrieve execution history of a scheduled task.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "list_crons",
+      "source": "native",
+      "domain": "crons",
+      "description": "List all your scheduled tasks (crons) with their full configuration.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "list_wakeups",
+      "source": "native",
+      "domain": "crons",
+      "description": "List all pending wake-ups.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "trigger_cron",
+      "source": "native",
+      "domain": "crons",
+      "description": "Trigger a cron for immediate execution without affecting its regular schedule.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "update_cron",
+      "source": "native",
+      "domain": "crons",
+      "description": "Update any field of an existing cron (schedule, description, active state, target Agent, model, provider, thinking, toolboxes, run_once). Omit a field to keep its current value.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "wake_me_every",
+      "source": "native",
+      "domain": "crons",
+      "description": "Schedule a recurring wake-up at a fixed interval. Use cancel_wakeup to stop.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "wake_me_in",
+      "source": "native",
+      "domain": "crons",
+      "description": "Schedule a one-shot wake-up that triggers an LLM turn after a delay.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "create_custom_tool",
+      "source": "native",
+      "domain": "custom",
+      "description": "Create a new GLOBAL custom tool (script in any language). Becomes callable as custom_<slug> once added to a toolbox. Provide a JSON-Schema for its parameters; the script reads args as JSON on stdin and writes its result to stdout. ALWAYS provide `translations` (human UI name, description, and parameter labels for en/fr/es/de) so the tool shows a proper localized name in the UI instead of the raw custom_<slug>.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "create_tool_domain",
+      "source": "native",
+      "domain": "custom",
+      "description": "Create a custom tool domain to organize tools (icon + color + label). Use it as domainSlug when creating custom tools.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "delete_custom_tool",
+      "source": "native",
+      "domain": "custom",
+      "description": "Delete a custom tool and its directory. Any toolbox still listing custom_<slug> will simply skip it.",
+      "readOnly": false,
+      "destructive": true
+    },
+    {
+      "name": "delete_tool_domain",
+      "source": "native",
+      "domain": "custom",
+      "description": "Delete a custom tool domain (blocked if any custom tool still uses it).",
+      "readOnly": false,
+      "destructive": true
+    },
+    {
+      "name": "list_custom_tools",
+      "source": "native",
+      "domain": "custom",
+      "description": "List all global custom tools (slug, name, description, domain, enabled, and which locales have UI translations).",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "list_tool_domains",
+      "source": "native",
+      "domain": "custom",
+      "description": "List all tool domains (built-in + custom) with their icon/color/label.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "run_custom_tool_setup",
+      "source": "native",
+      "domain": "custom",
+      "description": "Install a custom tool's dependencies: requirements.txt → a .venv with pip; package.json → bun install. Run after writing the dep manifest.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "test_custom_tool",
+      "source": "native",
+      "domain": "custom",
+      "description": "Execute a custom tool with sample args to test it (does not require the tool to be in a toolbox). Returns its output. If the tool ships a renderer.tsx, ALSO validates the renderer server-side (builds it + does an initial SSR render) and reports the result under `renderer`: { ok } on success, or { ok:false, phase:\"build\"|\"render\", error } when it is broken. Always check `renderer.ok` after writing a renderer — a renderer error is otherwise invisible (it runs in the user's browser). Note: validation runs the INITIAL render only — useEffect/handlers do not fire.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "update_custom_tool",
+      "source": "native",
+      "domain": "custom",
+      "description": "Update a custom tool's metadata (name, description, parameters schema, entrypoint, language, domain, timeout, enabled, translations). The slug is immutable. Use `translations` to set/refresh the localized UI labels (name/description/parameter labels per locale) — this is UI-only and never changes the LLM tool definition.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "update_tool_domain",
+      "source": "native",
+      "domain": "custom",
+      "description": "Update a custom tool domain (built-in domains are read-only).",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "write_custom_tool_file",
+      "source": "native",
+      "domain": "custom",
+      "description": "Write (or overwrite) a file inside a custom tool's directory (entrypoint, helper modules, requirements.txt, package.json, …).",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "execute_sql",
+      "source": "native",
+      "domain": "database",
+      "description": "Execute raw SQL against the Hivekeep SQLite database. Write queries have no undo.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "create_account_trigger",
+      "source": "native",
+      "domain": "email",
+      "description": "Create an email trigger on a connected account: when a new email matches the conditions, the target Agent is prompted (in its conversation, or via a task). Call describe_trigger_conditions first to build `conditions`. Targets yourself by default.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "delete_account_trigger",
+      "source": "native",
+      "domain": "email",
+      "description": "Delete an email trigger by id.",
+      "readOnly": false,
+      "destructive": true
+    },
+    {
+      "name": "describe_trigger_conditions",
+      "source": "native",
+      "domain": "email",
+      "description": "Describe how to build the `conditions` tree for create_account_trigger / update_account_trigger: the available fields, the operators each field accepts, the value kind per operator, and a full example. Call this before creating a trigger.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "download_email_attachment",
+      "source": "native",
+      "domain": "email",
+      "description": "Download an email attachment into the workspace so you can read or process it. Get message_id and attachment_id (and the filename) from read_email. Returns the saved workspace-relative path.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "list_account_triggers",
+      "source": "native",
+      "domain": "email",
+      "description": "List email triggers, optionally filtered to one connected account.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "list_email_accounts",
+      "source": "native",
+      "domain": "email",
+      "description": "List the email accounts this Agent can use (slug, address, type, send mode). Call this when there is more than one account, or to pass the right `account` to the other email tools.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "list_email_folders",
+      "source": "native",
+      "domain": "email",
+      "description": "List the folders/labels of a connected email account, to choose the `folder` a trigger watches (default INBOX).",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "list_emails",
+      "source": "native",
+      "domain": "email",
+      "description": "List recent emails in a folder (default INBOX). Returns compact summaries (id, from, to, subject, date, snippet, unread). Use read_email for the full body. Use search_emails for richer filtering.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "read_email",
+      "source": "native",
+      "domain": "email",
+      "description": "Read a full email by id (headers, plain-text body, attachment metadata). Get ids from list_emails or search_emails.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "search_emails",
+      "source": "native",
+      "domain": "email",
+      "description": "Search emails with structured filters (from / to / subject / text / unread / has_attachment / after / before), or pass `raw` for the provider-native query syntax (e.g. Gmail operators). Returns compact summaries.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "send_email",
+      "source": "native",
+      "domain": "email",
+      "description": "Send an email from a connected account. Recipients are email addresses (optionally \"Name <email>\"). Set reply_to_message_id to reply in the same thread. This sends immediately, so be sure of the content and recipients. Set watch_reply to be woken up when a reply lands: it creates a one-shot trigger on the thread, so any reply (whoever sends it) starts a new turn.",
+      "readOnly": false,
+      "destructive": true
+    },
+    {
+      "name": "update_account_trigger",
+      "source": "native",
+      "domain": "email",
+      "description": "Update an existing email trigger. Only provided fields change. Pass `conditions` as a JSON string to replace the tree.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "delete_stored_file",
+      "source": "native",
+      "domain": "file-storage",
+      "description": "Permanently delete a stored file and invalidate its share URL.",
+      "readOnly": false,
+      "destructive": true
+    },
+    {
+      "name": "download_stored_file",
+      "source": "native",
+      "domain": "file-storage",
+      "description": "Copy a stored file into the workspace so the regular file tools can use it (read_file, grep, attaching to an email, …). Identify it by id or name (from list_stored_files). Returns the saved workspace-relative path.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "get_stored_file",
+      "source": "native",
+      "domain": "file-storage",
+      "description": "Get metadata and share URL for a stored file by ID or name.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "list_stored_files",
+      "source": "native",
+      "domain": "file-storage",
+      "description": "List all files in your file storage.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "search_stored_files",
+      "source": "native",
+      "domain": "file-storage",
+      "description": "Search stored files by name or description.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "store_file",
+      "source": "native",
+      "domain": "file-storage",
+      "description": "Store a file and get a shareable URL. Source can be inline content, workspace file, or external URL.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "update_stored_file",
+      "source": "native",
+      "domain": "file-storage",
+      "description": "Update metadata of a stored file (name, description, access settings, expiration).",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "edit_file",
+      "source": "native",
+      "domain": "filesystem",
+      "description": "Edit a file by replacing exact text. **You must `read_file` this path at least once earlier in the task** — edits without a prior read are refused (prevents hallucinated edits). By default oldText must match exactly once; set replaceAll=true to replace all occurrences. For multiple different edits to the same file, use multi_edit instead.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "grep",
+      "source": "native",
+      "domain": "filesystem",
+      "description": "Regex search in file contents (glob filtering, context lines, modes: content/files_with_matches/count). **Use this instead of run_shell with grep/rg/find.** Respects .gitignore, skips node_modules/.git/binaries. **Prefer one broad search to many narrow ones**: use regex alternation `(foo|bar|baz)` or character classes instead of 3 sequential greps. **Parallel-safe**: multiple grep calls in one assistant turn run concurrently.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "list_directory",
+      "source": "native",
+      "domain": "filesystem",
+      "description": "List directory contents. Skips node_modules, .git, etc. by default. **Use this instead of run_shell with ls/find.** For searching file contents, use `grep` instead. **Parallel-safe**: multiple list_directory calls in one assistant turn run concurrently.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "multi_edit",
+      "source": "native",
+      "domain": "filesystem",
+      "description": "Atomic multi-edit on a single file: all replacements succeed or none apply. Edits run sequentially (each sees the previous result). Use instead of repeated edit_file on the same file. **You must `read_file` this path at least once earlier in the task** — edits without a prior read are refused (prevents hallucinated edits).",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "read_file",
+      "source": "native",
+      "domain": "filesystem",
+      "description": "Read a text file or extract text from a PDF. **Use this instead of run_shell with cat/head/tail/sed.** For partial reads of large files, set `offset` (1-indexed start line) and `limit`. For searching content across files, use `grep` instead. **Parallel-safe**: multiple read_file calls in one assistant turn run concurrently.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "write_file",
+      "source": "native",
+      "domain": "filesystem",
+      "description": "Write content to a file. Creates if missing, overwrites if exists. Prefer edit_file or multi_edit for targeted changes to existing files.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "describe_image_model",
+      "source": "native",
+      "domain": "images",
+      "description": "Describe an image model's tunable parameters (seed, guidance, style, …). Call this before generate_image for any model whose knobs you want to control beyond the prompt. Image-input fields are intentionally excluded — those are piloted by generate_image's `imageUrls`, not `params`.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "generate_image",
+      "source": "native",
+      "domain": "images",
+      "description": "Generate an image from a text prompt, or edit/extend one or more source images. Use list_image_models to discover models and describe_image_model to learn each model's tunable parameters before populating `params`.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "list_image_models",
+      "source": "native",
+      "domain": "images",
+      "description": "List image generation models available to Hivekeep, with how many source images each can accept (`maxImageInputs`: 0 = text-to-image only, 1 = single-image edit/inpainting, N>1 = multi-reference like Nano Banana Pro). Call describe_image_model to discover the per-model parameters before generate_image.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "list_kins",
+      "source": "native",
+      "domain": "inter-agent",
+      "description": "List all available Agents on the platform.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "reply",
+      "source": "native",
+      "domain": "inter-agent",
+      "description": "Reply to a request from another Agent. Replies are always informational (no ping-pong).",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "send_message",
+      "source": "native",
+      "domain": "inter-agent",
+      "description": "Send a message to another Agent. Use \"request\" for responses, \"inform\" for one-way notifications.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "add_mcp_server",
+      "source": "native",
+      "domain": "mcp",
+      "description": "Add a new MCP server. Auto-assigned to you. May require user approval.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "list_mcp_servers",
+      "source": "native",
+      "domain": "mcp",
+      "description": "List all MCP servers on the platform.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_gamification_anomalies",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Get flagged anomalous XP activity (admin only).",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_gamification_badges",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "List all badge definitions or earned badges for an API key.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_gamification_invite",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Create invite token for server connection.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_gamification_leaderboard",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Get leaderboard rankings for a scope (global, weekly, monthly, tokens_shared).",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_gamification_profile",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Get XP, level, and badges for an API key.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_gamification_rank",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Get rank for an API key in leaderboard scope.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_gamification_servers",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "List connected community servers.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_gamification_transfer",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Transfer tokens between API keys.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_local_corpus_read",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Read bounded line range from permitted text file under configured local corpus root. Absolute paths and path traversal are rejected.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_local_corpus_search",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Search text files under explicitly configured local corpus root. Index refreshes incrementally and returns relative paths with line-scoped snippets.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_local_corpus_status",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Show whether read-only local corpus is configured and summarize its in-memory index without exposing absolute root path.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_notion_append_blocks",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Append block children to existing Notion block or page. Maximum 100 blocks per request.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_notion_get_database",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Get metadata and schema of a Notion database by its ID.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_notion_get_page",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Get content and metadata of a Notion page by its ID.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_notion_list_block_children",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "List all block children of a Notion block or page. Returns block tree structure.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_notion_query_database",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Query a Notion database with optional filters and sorts. Returns matching entries.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_notion_search",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Search pages and databases in Notion by text query. Returns matching page titles, IDs, and URL.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_obsidian_append_note",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Append content to existing note. Optionally append to specific heading or block.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_obsidian_check_status",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Check whether the Obsidian Local REST API is reachable and authenticated. Returns connection status.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_obsidian_delete_note",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Permanently delete note from the Obsidian vault.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_obsidian_execute_command",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Execute an Obsidian command by its command ID. Use obsidian_list_commands to discover available command IDs.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_obsidian_get_active_file",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Get path and content of active file in Obsidian.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_obsidian_get_document_map",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Get document structure of note as map of headings and their line numbers.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_obsidian_get_note_metadata",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Get metadata (frontmatter, tags, links, char/word count) for note without reading its full content.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_obsidian_get_periodic_note",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Get daily, weekly, or monthly periodic note for given date (or today if no date specified).",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_obsidian_get_tags",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "List all tags used across the Obsidian vault with their frequencies.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_obsidian_list_commands",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "List all available Obsidian commands with their IDs and names. Use IDs with obsidian_execute_command.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_obsidian_list_vault",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "List files and directories in the Obsidian vault. Returns tree of file/folder entries.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_obsidian_move_note",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Move or rename note within the Obsidian vault.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_obsidian_open_file",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Open file in Obsidian. If file exists it opens in editor; if not, it creates new file.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_obsidian_patch_note",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Surgically patch note — append, prepend, or replace content at specific heading, block, or frontmatter field.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_obsidian_read_note",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Read full content of note in the Obsidian vault by its vault-relative path. Optionally target specific heading or block.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_obsidian_search_simple",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Search note content in Obsidian vault by text query. Returns matching snippets with file paths.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_obsidian_search_structured",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Search Obsidian vault using a JSON Logic expression for complex queries (and, or, regex, path filters, etc.).",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_obsidian_sync_conflicts",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "List unresolved sync conflicts. Each conflict shows file path, conflict file path, and when it was detected. Requires sync auth token to be configured in OmniRoute settings.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_obsidian_sync_resolve_conflict",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Resolve sync conflict by choosing which version to keep. Use 'local' for mobile version, 'remote' for desktop version, or 'keep-both' to preserve both. Requires sync auth token to be configured in OmniRoute settings.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_obsidian_sync_status",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Get the OmniRoute sync plugin status: whether server is running, vault name, port, uptime, and last sync results. Requires sync auth token to be configured in OmniRoute settings.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_obsidian_sync_trigger",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Trigger immediate bidirectional sync between desktop and mobile Obsidian vaults. Returns sync result (files pulled, pushed, deleted, conflicts). Requires sync auth token to be configured in OmniRoute settings.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_obsidian_write_note",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Create or overwrite note in the Obsidian vault with given markdown content.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_agent_skills_coverage",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Returns current SKILL.md coverage stats: how many of the 23 API, 21 CLI, and 1 config skill have generated SKILL.md files on filesystem vs catalog total.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_agent_skills_get",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Get detailed metadata and SKILL.md markdown for single agent skill by its canonical ID. Returns all skill fields plus raw markdown content.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_agent_skills_list",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "List OmniRoute agent skills with optional filtering by category (api/cli/config) or area. Returns skill metadata including id, name, description, endpoints/commands, and URLs.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_best_combo_for_task",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Recommends best combo for task type based on provider fitness and constraints",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_browser_pool_status",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Returns stealth browser pool's live status (enabled, active contexts, browser running, stealth available, idle age) plus cumulative lifecycle telemetry: browser launches/failures, context create/reuse/evict/release counts, context-create failures, and shutdowns with last reason.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_cache_flush",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Flush cache entries. Provide signature to invalidate single entry, model to invalidate all entries for model, or omit both to clear all.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_cache_stats",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Returns cache statistics including semantic cache hit rate, prompt cache metrics by provider, and idempotency layer stats.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_ccr_delete",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Delete caller-owned block from in-memory CCR store.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_ccr_inspect",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Inspect metadata for caller-owned CCR block without returning its content.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_ccr_list",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "List paginated metadata for CCR blocks owned by current caller.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_ccr_retrieve",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Retrieve verbatim content block stored by the CCR compression engine. When large block is compressed, marker `[CCR retrieve hash=<24hex> chars=N]` is inserted. Pass hash from marker to this tool to get original text back. Optional `mode` (head/tail/lines/grep/stats) retrieves slice or summary instead of whole block; omit for full block. Scope: read:compression. Always available (sticky-on).",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_ccr_stats",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Return caller-scoped CCR entry and byte usage, lifecycle counters, and in-memory store limits.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_ccr_store",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Store verbatim content in caller-isolated in-memory CCR store and return ccr:// reference plus compatible CCR marker. Entries expire automatically and are not persisted across restarts.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_check_quota",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Checks remaining API quota for one or all providers",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_compression_combo_stats",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Get compression analytics grouped by engine and compression combo.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_compression_configure",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Configure compression settings at runtime. Supports enabling/disabling compression, changing strategy (off/lite/standard/aggressive/ultra/rtk/stacked), adjusting maxTokens threshold, targetRatio, auto-trigger mode, system prompt preservation, and MCP description compression.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_compression_status",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Returns current compression configuration, strategy, analytics summary (requests compressed, tokens saved, avg ratio), and provider-aware cache statistics.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_cost_report",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Generates cost report for specified period",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_create_combo",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Registers new combo (model chain) with name, models, and strategy",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_db_health_check",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Diagnoses or repairs OmniRoute database drift, including broken combo references and orphan quota/domain rows",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_explain_route",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Explains why request was routed to specific provider, showing scoring factors and fallbacks",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_get_combo_metrics",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Returns detailed performance metrics for specific combo",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_get_health",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Returns OmniRoute health status including uptime, memory, circuit breakers, rate limits, and cache stats",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_get_provider_metrics",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Returns detailed metrics for specific provider including latency percentiles and circuit breaker state",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_get_session_snapshot",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Returns full snapshot of current working session: cost, tokens, top models, errors, budget status",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_github_skills_install",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Preview or plan installation of discovered GitHub skill into one or more agent directories (Hermes: ~/AppData/Local/hermes/skills/, Claude: ~/.claude/skills/, Gemini: ~/.gemini/skills/, OpenCode: ~/.opencode/skills/). Categorizes skill based on its name and description. Returns target paths where skill would be installed.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_github_skills_scan",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Scan SKILL.md or README content from a GitHub repo for blocked patterns including eval(base64), hardcoded secrets (API keys, passwords, private keys), dangerous function calls (os.system, subprocess.Popen), and other malware indicators. Returns findings with context or 'clean' status.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_github_skills_search",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Search GitHub for agent skill repositories that contain SKILL.md, CLAUDE.md,.cursorrules, or similar agent configuration files. Returns scored results sorted by relevance. Scores are 0.0–1.0 based on stars, name signals, description keywords, and topic tags. Ideal for discovering community agent skills from GitHub.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_list_combos",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Lists all configured combos (model chains) with strategies and optional metrics",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_list_compression_combos",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "List compression combos and their engine pipelines.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_list_models_catalog",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Lists all available AI models across providers with capabilities and pricing",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_memory_add",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Add new memory entry",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_memory_clear",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Clear memories for an API key, optionally filtered by type or age",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_memory_search",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Search memories by query, type, or API key with token budget enforcement",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_oneproxy_fetch",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Fetch free proxies from the 1proxy marketplace with optional filters for protocol, country, and quality. Returns validated proxies with quality scores.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_oneproxy_rotate",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Get next available free proxy from the 1proxy pool using specified rotation strategy.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_oneproxy_stats",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Returns 1proxy sync status and statistics: total proxies, average quality, sync history, and distribution by protocol and country.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_pick_fastest_model",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Picks fastest reliable provider-model pair from live telemetry.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_pool_health",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Returns aggregated web-session pool health: pool stats + circuit breaker state + per-session details + health status (healthy/degraded/down) + issues list.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_pool_reset",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Shuts down and removes all sessions for provider's pool. New pool will be created automatically on next request.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_pool_sessions",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Lists all sessions in provider's pool with per-session details: fingerprint, status, request counts, inflight, cooldown remaining, and age.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_pool_status",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Returns session pool status for specific provider or all providers. Includes session counts by state (active/cooldown/dead), request totals, success rate, and throughput.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_pool_warm",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Warms session pool to specified session count (1–50). Sessions beyond current count are created with fresh browser fingerprints.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_radar_catalog",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Reads local signed Radar catalog with optional provider and family filters",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_route_request",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Sends chat completion request through OmniRoute intelligent routing",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_rtk_discover",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Mine opt-in RTK raw-output sample store for recurring noise lines and return them as ranked candidates operator can turn into strip/collapse filters. Read-only; suggestions only. Scope: read:compression.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_rtk_learn",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Suggest an RTK filter draft for specific command, learned from that command's captured outputs in opt-in raw-output sample store. Read-only; returns draft for operator to review and save. Scope: read:compression.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_set_budget_guard",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Sets session budget limit with configurable action when exceeded (degrade/block/alert)",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_set_compression_engine",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Set active compression engine and Caveman/RTK runtime options.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_set_resilience_profile",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Applies resilience profile controlling circuit breakers, retries, timeouts, and fallback depth",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_set_routing_strategy",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Updates combo routing strategy at runtime (priority/weighted/round-robin/auto/etc.)",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_simulate_route",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Simulates routing path request would take without executing it (dry-run)",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_skills_enable",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Enable or disable specific skill by ID",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_skills_execute",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Execute skill with provided input and return result",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_skills_executions",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "List recent skill execution history",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_skills_list",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "List all registered skills with optional filtering by API key or name",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_switch_combo",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Activates or deactivates combo for routing",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_sync_pricing",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Syncs pricing data from external sources (LiteLLM) into OmniRoute without overwriting user-set prices",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_test_combo",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Tests each provider in combo with real prompt, reporting latency, cost, and success per provider",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_tool_search",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Search MCP tools by keyword; returns compact one-line TS signatures for token-efficient discovery.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_web_fetch",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Fetches and extracts content from a URL using OmniRoute's web fetch gateway. Supports multiple providers (Firecrawl, Jina Reader, Tavily) with automatic failover. Returns page content as markdown, HTML, links, or screenshot, along with metadata.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_web_search",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Performs web search using OmniRoute's search gateway. Supports multiple providers (Serper, Brave, Perplexity, Exa, Tavily) with automatic failover. Returns search results with titles, URLs, snippets, and position data.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_omniroute_x_search",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Search X (Twitter) through OmniRoute using SuperGrok / xAI server-side x_search. Requires xai-oauth or xAI API key. Not web search.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_plugin_activate",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Activate installed plugin (loads hooks into the request pipeline).",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_plugin_configure",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Get or update plugin's configuration.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_plugin_deactivate",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Deactivate active plugin (unloads hooks from the request pipeline).",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_plugin_executions",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "View plugin execution metrics (from plugin_analytics table).",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_plugin_install",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Install plugin from local directory inside plugin sources directory.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_plugin_list",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "List all installed plugins with their status, hooks, and metadata.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_plugin_scan",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Scan plugin directory for new plugins and sync with DB.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "mcp_omniroute_plugin_uninstall",
+      "source": "mcp",
+      "domain": "mcp",
+      "description": "Uninstall a plugin (deactivates, removes files, removes from DB).",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "remove_mcp_server",
+      "source": "native",
+      "domain": "mcp",
+      "description": "Remove an MCP server permanently. Disconnects and removes from all Agents.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "update_mcp_server",
+      "source": "native",
+      "domain": "mcp",
+      "description": "Update an MCP server configuration (name, command, args, env).",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "browse_history",
+      "source": "native",
+      "domain": "memory",
+      "description": "Browse message history for a time range. Chronological order with pagination. totalCount = messages in range.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "forget",
+      "source": "native",
+      "domain": "memory",
+      "description": "Delete a memory that is outdated, incorrect, or no longer relevant.",
+      "readOnly": false,
+      "destructive": true
+    },
+    {
+      "name": "list_knowledge_sources",
+      "source": "native",
+      "domain": "memory",
+      "description": "List all knowledge sources (documents, texts) in your knowledge base.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "list_memories",
+      "source": "native",
+      "domain": "memory",
+      "description": "List stored memories, optionally filtered by subject or category.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "list_summaries",
+      "source": "native",
+      "domain": "memory",
+      "description": "List all conversation summaries (active in context + archived). Shows date range, depth, in-context status. Use read_summary for full text.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "memorize",
+      "source": "native",
+      "domain": "memory",
+      "description": "Save important information to long-term memory for future interactions.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "read_message",
+      "source": "native",
+      "domain": "memory",
+      "description": "Read the FULL text of a message by its ID (search_history truncates results to 500 chars). Optionally include the surrounding messages from the same conversation for context (anchored view).",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "read_summary",
+      "source": "native",
+      "domain": "memory",
+      "description": "Read the full text of a conversation summary by its ID. Use list_summaries first to find available summary IDs.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "recall",
+      "source": "native",
+      "domain": "memory",
+      "description": "Search your long-term memory for facts, preferences, decisions, or knowledge from past interactions.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "review_memories",
+      "source": "native",
+      "domain": "memory",
+      "description": "Audit memory for contradictions, duplicates, stale entries, and clutter. Returns actionable suggestions.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "search_history",
+      "source": "native",
+      "domain": "memory",
+      "description": "Keyword search in your message history. Optional date range + pagination. Returns totalCount. Result content is truncated to 500 chars — use read_message(id) for the full text or the surrounding conversation.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "search_knowledge",
+      "source": "native",
+      "domain": "memory",
+      "description": "Search your knowledge base (uploaded documents and texts) for relevant information.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "update_memory",
+      "source": "native",
+      "domain": "memory",
+      "description": "Update an existing memory with corrected or new information.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "browse_mini_apps",
+      "source": "native",
+      "domain": "mini-apps",
+      "description": "Browse all active mini-apps across all Agents.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "clear_mini_app_storage",
+      "source": "native",
+      "domain": "mini-apps",
+      "description": "Clear all storage keys for a mini app. Removes all persisted data.",
+      "readOnly": false,
+      "destructive": true
+    },
+    {
+      "name": "create_mini_app",
+      "source": "native",
+      "domain": "mini-apps",
+      "description": "Create a new mini web app displayed in the Hivekeep sidebar. Call get_mini_app_docs first for full SDK reference. Use get_mini_app_templates to start from a template. Apps can have a _server.js backend; with \"background\": true in app.json it runs as a live service (boot-loaded, onStart/onStop, local cron jobs via ctx.schedule, platform notifications via ctx.notify, and permission-gated access to vault secrets / LLM / you via app.json \"permissions\"). Bare ES imports (react, @hivekeep/react, …) resolve ONLY via an app.json import map, never via inline HTML tags — pass `dependencies` (shorthand import map) or a `files` map that includes app.json so the app works in a single call. If you provide HTML with bare imports but no app.json/dependencies, a default app.json (react stack) is created automatically and reported back as a warning.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "create_mini_app_snapshot",
+      "source": "native",
+      "domain": "mini-apps",
+      "description": "Create a snapshot (backup) of a mini app. Restore later with rollback_mini_app. Max 20 per app.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "delete_mini_app",
+      "source": "native",
+      "domain": "mini-apps",
+      "description": "Delete a mini app and all its files permanently.",
+      "readOnly": false,
+      "destructive": true
+    },
+    {
+      "name": "delete_mini_app_file",
+      "source": "native",
+      "domain": "mini-apps",
+      "description": "Delete a file from a mini app.",
+      "readOnly": false,
+      "destructive": true
+    },
+    {
+      "name": "delete_mini_app_storage",
+      "source": "native",
+      "domain": "mini-apps",
+      "description": "Delete a key from a mini app's key-value storage.",
+      "readOnly": false,
+      "destructive": true
+    },
+    {
+      "name": "edit_mini_app_file",
+      "source": "native",
+      "domain": "mini-apps",
+      "description": "Edit a mini app file by replacing exact text. By default oldText must match exactly once; set replaceAll=true to replace all occurrences. For multiple different edits, use multi_edit_mini_app_file instead.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "generate_mini_app_icon",
+      "source": "native",
+      "domain": "mini-apps",
+      "description": "Generate an AI icon for a mini app. Requires image provider. May incur costs — ask user confirmation first.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "get_mini_app_backend_status",
+      "source": "native",
+      "domain": "mini-apps",
+      "description": "Inspect the runtime state of a mini app backend (_server.js): whether an instance is loaded, background mode, scheduled jobs (ctx.schedule) with next run times, active managed timers, connected SSE subscribers, and the capability permission state (requested in app.json vs granted by the user).",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "get_mini_app_console",
+      "source": "native",
+      "domain": "mini-apps",
+      "description": "Get recent console output (logs, warnings, errors) from a running mini app. IMPORTANT: console output is only captured while the app is open in a browser tab — in a headless context the buffer stays empty. `lastServedAt` tells you when the app last (re)loaded; compare it to your last file write to know whether your changes have taken effect (use reload_mini_app to force a reload). `clear:true` empties the server buffer after reading.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "get_mini_app_docs",
+      "source": "native",
+      "domain": "mini-apps",
+      "description": "Get mini-app SDK documentation (hooks, components, backend, guidelines).",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "get_mini_app_storage",
+      "source": "native",
+      "domain": "mini-apps",
+      "description": "Read a value from a mini app's key-value storage.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "get_mini_app_templates",
+      "source": "native",
+      "domain": "mini-apps",
+      "description": "Get starter templates for mini-apps. Use to scaffold new apps quickly.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "list_mini_app_files",
+      "source": "native",
+      "domain": "mini-apps",
+      "description": "List all files in a mini app with sizes and MIME types.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "list_mini_app_snapshots",
+      "source": "native",
+      "domain": "mini-apps",
+      "description": "List available snapshots for a mini app.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "list_mini_app_storage",
+      "source": "native",
+      "domain": "mini-apps",
+      "description": "List all storage keys for a mini app with their sizes.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "list_mini_apps",
+      "source": "native",
+      "domain": "mini-apps",
+      "description": "List ALL mini apps (not just ones you maintain). You can edit any of them; `maintainerAgentId`/`maintainerAgentName` show who is responsible and `maintainedByYou` whether that is you.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "multi_edit_mini_app_file",
+      "source": "native",
+      "domain": "mini-apps",
+      "description": "Apply multiple text replacements to a single mini app file atomically. All edits succeed or none are applied. Edits are applied sequentially — each edit sees the result of previous ones.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "read_mini_app_file",
+      "source": "native",
+      "domain": "mini-apps",
+      "description": "Read a file from a mini app. Returns text or base64 for binary files.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "reload_mini_app",
+      "source": "native",
+      "domain": "mini-apps",
+      "description": "Force the mini app to reload in the browser (re-fetches the latest files). Only takes effect while the app is open in a browser tab — it cannot wake a headless app. Useful after writing files when auto-reload did not fire.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "rollback_mini_app",
+      "source": "native",
+      "domain": "mini-apps",
+      "description": "Rollback a mini app to a previous snapshot. Auto-backs up current state first.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "set_mini_app_maintainer",
+      "source": "native",
+      "domain": "mini-apps",
+      "description": "Reassign the maintainer Agent of a mini app (the Agent responsible for it and the target of \"improve this app\" requests). Any Agent can do this. `agent` accepts an Agent id or slug.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "set_mini_app_storage",
+      "source": "native",
+      "domain": "mini-apps",
+      "description": "Set a value in a mini app's key-value storage. Max 64KB per value.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "update_mini_app",
+      "source": "native",
+      "domain": "mini-apps",
+      "description": "Update mini app metadata (name, description, icon, active status).",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "write_mini_app_file",
+      "source": "native",
+      "domain": "mini-apps",
+      "description": "Write or overwrite a file in a mini app. App reloads automatically after write.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "add_project_knowledge",
+      "source": "native",
+      "domain": "projects",
+      "description": "Capture a durable fact about the current project: an architectural decision, a convention, a gotcha, a domain rule. Visible to ALL Agents working on this project. Every entry's title lands in your system-prompt knowledge index. Set pinned=true to additionally inline the full markdown content in the prompt (capped at 10 pins per project — unpin one first if full). Unpinned entries show only their title; agents fetch the body via get_project_knowledge(id).",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "add_ticket_attachment",
+      "source": "native",
+      "domain": "projects",
+      "description": "Attach a file to a ticket. The `source` accepts: a workspace path (relative to your Agent workspace), an internal URL like `/api/uploads/...` or `/api/file-storage/...`, or an external `https://` URL. Accepts a UUID, a qualified ticket id like \"hivekeep#42\", or a bare \"#42\".",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "add_ticket_comment",
+      "source": "native",
+      "domain": "projects",
+      "description": "Post a comment on a ticket signed as the calling Agent. Use mid-task to flag something separate from the final report (the final report is already posted automatically as a comment when the sub-Agent finishes). Accepts a UUID, a qualified id like \"hivekeep#42\", or a bare \"#42\".",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "add_ticket_tag",
+      "source": "native",
+      "domain": "projects",
+      "description": "Attach a tag to a ticket. Idempotent. The tag must belong to the ticket's project. Accepts a UUID, a qualified id like \"hivekeep#42\", or a bare \"#42\".",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "append_project_description",
+      "source": "native",
+      "domain": "projects",
+      "description": "Append text to the end of a project description without re-writing it. Separator defaults to two newlines.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "create_project",
+      "source": "native",
+      "domain": "projects",
+      "description": "Create a new project. A default tag palette (bug, feature, chore, doc) is seeded automatically.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "create_tag",
+      "source": "native",
+      "domain": "projects",
+      "description": "Create a new tag in a project. Tag labels must be unique within the project.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "create_ticket",
+      "source": "native",
+      "domain": "projects",
+      "description": "Create a new ticket in a project. Status defaults to \"backlog\". You are recorded as the reporter.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "delete_project",
+      "source": "native",
+      "domain": "projects",
+      "description": "Permanently delete a project. Cascades to tickets, tags, and ticket_tags. Tasks history is preserved (ticket_id set to NULL).",
+      "readOnly": false,
+      "destructive": true
+    },
+    {
+      "name": "delete_project_knowledge",
+      "source": "native",
+      "domain": "projects",
+      "description": "Delete a project knowledge entry permanently. Use when an entry is outdated or contradicts newer entries you've added.",
+      "readOnly": false,
+      "destructive": true
+    },
+    {
+      "name": "delete_tag",
+      "source": "native",
+      "domain": "projects",
+      "description": "Delete a tag. All tickets lose this tag (cascaded ticket_tags rows).",
+      "readOnly": false,
+      "destructive": true
+    },
+    {
+      "name": "delete_ticket",
+      "source": "native",
+      "domain": "projects",
+      "description": "Permanently delete a ticket. Linked tasks history is preserved (ticket_id set to NULL). Accepts a UUID, a qualified id like \"hivekeep#42\", or a bare \"#42\".",
+      "readOnly": false,
+      "destructive": true
+    },
+    {
+      "name": "delete_ticket_attachment",
+      "source": "native",
+      "domain": "projects",
+      "description": "Permanently delete a ticket attachment. Both the DB row and the file on disk are removed. Accepts a UUID, a qualified ticket id, or a bare \"#42\".",
+      "readOnly": false,
+      "destructive": true
+    },
+    {
+      "name": "delete_ticket_comment",
+      "source": "native",
+      "domain": "projects",
+      "description": "Delete a comment by its UUID. An Agent can only delete its own comments. Hard delete, no recovery.",
+      "readOnly": false,
+      "destructive": true
+    },
+    {
+      "name": "enrich_ticket",
+      "source": "native",
+      "domain": "projects",
+      "description": "Spawn a dedicated enrichment sub-Agent on a ticket. The agent gathers context (repo, related tickets, history) and rewrites the ticket title, description, and tags to make it actionable. Runs in await mode — you get a turn back when it finishes. Refuses if another enrichment is already in flight on the same ticket. Accepts a UUID, a qualified id like \"hivekeep#42\", or a bare \"#42\".",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "get_project",
+      "source": "native",
+      "domain": "projects",
+      "description": "Retrieve a project with its description, tags, and ticket counts per status.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "get_project_knowledge",
+      "source": "native",
+      "domain": "projects",
+      "description": "Read the full markdown content of a single project knowledge entry by id. Use this when an entry in your prompt's knowledge index looks relevant — its title is in the prompt but the body is not (unless pinned). For unknown ids, use search_project_knowledge first.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "get_ticket",
+      "source": "native",
+      "domain": "projects",
+      "description": "Retrieve a ticket with full description, tags, and linked tasks history. Accepts a UUID, a qualified id like \"hivekeep#42\", or a bare \"#42\" (resolved against the active project).",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "list_project_knowledge",
+      "source": "native",
+      "domain": "projects",
+      "description": "List entries in the current project's knowledge base, optionally filtered. Prefer search_project_knowledge for \"find by topic\"; use this for \"what do I have on X category\" or \"what is currently pinned\".",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "list_project_tags",
+      "source": "native",
+      "domain": "projects",
+      "description": "List all tags defined for a project.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "list_projects",
+      "source": "native",
+      "domain": "projects",
+      "description": "List all projects on the platform with ticket counts. Use to discover available projects.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "list_ticket_attachments",
+      "source": "native",
+      "domain": "projects",
+      "description": "List files attached to a ticket. Each entry includes id, name, mime type, size, description, uploader, and a URL for download. Accepts a UUID, a qualified id like \"hivekeep#42\", or a bare \"#42\".",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "list_ticket_comments",
+      "source": "native",
+      "domain": "projects",
+      "description": "List comments posted on a ticket in chronological order. Accepts a UUID, a qualified id like \"hivekeep#42\", or a bare \"#42\".",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "list_tickets",
+      "source": "native",
+      "domain": "projects",
+      "description": "List tickets in a project, optionally filtered by status or tag.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "patch_project_description",
+      "source": "native",
+      "domain": "projects",
+      "description": "Find-and-replace a unique substring in the project description. Errors if find is missing or matches multiple times.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "pin_project_knowledge",
+      "source": "native",
+      "domain": "projects",
+      "description": "Pin or unpin a project knowledge entry. Pinned entries appear in the system prompt for every Agent acting on this project (cap: 10 pins per project).",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "read_ticket_attachment",
+      "source": "native",
+      "domain": "projects",
+      "description": "Read an attachment on a ticket. For text-like files (txt, json, csv, md, yaml, html, source code) returns the decoded content inline (capped at ~200 KB; use max_bytes to raise/lower). For binary files (images, PDFs, archives), returns the on-disk path so you can call `read_file` on it directly or open it externally. Accepts a UUID, a qualified ticket id like \"hivekeep#42\", or a bare \"#42\".",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "remove_ticket_tag",
+      "source": "native",
+      "domain": "projects",
+      "description": "Detach a tag from a ticket. Accepts a UUID, a qualified id like \"hivekeep#42\", or a bare \"#42\".",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "search_project_knowledge",
+      "source": "native",
+      "domain": "projects",
+      "description": "Search the current project's knowledge base by semantic similarity + keyword match. Returns title + full content for each hit. Use this when an entry's title in your prompt index isn't enough to find what you need, or when you need to find entries by topic.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "set_active_project",
+      "source": "native",
+      "domain": "projects",
+      "description": "Set or clear the active project for the calling Agent. The project context will be injected in the system prompt on the next turn. Pass null to deactivate.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "start_ticket_task",
+      "source": "native",
+      "domain": "projects",
+      "description": "Spawn a sub-Agent to work on a ticket. Always runs in await mode — you will get a turn when it finishes. NO side-effect on the ticket status: update it manually via update_ticket() before/after. Accepts a UUID, a qualified id like \"hivekeep#42\", or a bare \"#42\". Optional `run_prompt` lets you scope this specific run (e.g. \"only the backend\", \"stop after the DB migration phase\", \"ignore the UI part for this pass\"). Useful when fanning out several agents on the same ticket with different scopes, or resuming after a partial run. It is injected into the sub-Agent brief in a dedicated block, after the ticket description and existing comments. It does NOT replace the ticket itself — keep it short.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "update_project",
+      "source": "native",
+      "domain": "projects",
+      "description": "Modify a project. Use the dedicated description tools for incremental edits to long descriptions.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "update_project_description",
+      "source": "native",
+      "domain": "projects",
+      "description": "Replace the full description of a project. For incremental edits, prefer append_project_description or patch_project_description.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "update_project_knowledge",
+      "source": "native",
+      "domain": "projects",
+      "description": "Update an existing project knowledge entry — title, content, category, or pinned state. Re-embeds when title or content changes.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "update_tag",
+      "source": "native",
+      "domain": "projects",
+      "description": "Modify a tag's label or color.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "update_ticket",
+      "source": "native",
+      "domain": "projects",
+      "description": "Modify a ticket — title, description, status, position, or tags (PUT-like for tag_ids: pass the full set). Status change without explicit position moves the card to the top of the target column. Accepts a UUID, a qualified id like \"hivekeep#42\", or a bare \"#42\" (resolved against the active project).",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "update_ticket_attachment",
+      "source": "native",
+      "domain": "projects",
+      "description": "Rename a ticket attachment or update its description. The file content is not touched. Accepts a UUID, a qualified ticket id, or a bare \"#42\".",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "list_search_providers",
+      "source": "native",
+      "domain": "search",
+      "description": "List configured search providers with their capabilities (supportsAnswer, supportsFreshness, supportsDomainFilter, supportsLanguage, supportsLocation). The entry with `isDefault: true` is what `web_search` uses when no `provider_slug` is passed. Call this before `web_search` when you need a specific capability (e.g. pick one with `supportsAnswer: true` to request a synthesized answer).",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "web_search",
+      "source": "native",
+      "domain": "search",
+      "description": "Search the web for current information. Returns a list of results with title, url, and snippet. Use `browse_url` afterwards to read the full content of any result.\n\nProvider selection: pass `provider_slug` to use a specific provider, otherwise the configured default is used. Call `list_search_providers` first to discover what is configured and which capabilities each one supports.\n\nSet `answer: true` to request a synthesized answer with citations — only honored when the resolved provider declares `supportsAnswer: true`. When unsupported, results are still returned and a warning is added.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "run_shell",
+      "source": "native",
+      "domain": "shell",
+      "description": "Run a shell command (bash -c). Returns stdout, stderr, exit code. Vault secrets: write `{{secret:KEY}}` in the command (e.g. `GITHUB_TOKEN={{secret:GITHUB_TOKEN}} bun run script.ts`) — it is delivered to the subprocess as an environment variable, never spliced into the command line; use double quotes around it, never single quotes (they block expansion); the `HIVEKEEP_SECRET_*` env prefix is reserved for this mechanism. Use for: git, builds, tests, package managers, language tooling. **Never use for: cat, head, tail, sed, awk, grep, find, ls, wc, echo** — those have dedicated tools (`read_file` with offset/limit, `grep`, `list_directory`, `edit_file`, `multi_edit`). **Never use for: curl, wget, httpie, lynx, w3m, browsers, nc, telnet** — use `http_request` / `browse_url` / `screenshot_url` instead. The runner refuses standalone wrappers around those binaries and asks you to retry with the dedicated tool. Pass `cwd` as a parameter instead of `cd ... &&` prefixes. Output is capped at 30 KB — re-run with narrower options if you need more. Never use `--no-verify`, `git push --force`, or `git reset --hard` without explicit authorization.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "describe_provider_config",
+      "source": "native",
+      "domain": "system",
+      "description": "Describe the configuration fields a provider type needs (e.g. \"openai\", \"gemini\", \"brave-search\"). Returns each field with its key, type, label, and whether it is a SECRET (api key / token). Call this BEFORE request_provider_setup so you know which secret field(s) the user must paste and where to get the key.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "enable_provider_capability",
+      "source": "native",
+      "domain": "system",
+      "description": "Enable an additional capability on an EXISTING provider — e.g. turn on `embedding` for an OpenAI provider you already added for `llm`, so the same API key powers the memory system without asking the user for a new key. The capability must be one the provider type supports.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "generate_avatar_base",
+      "source": "native",
+      "domain": "system",
+      "description": "Generate a NEUTRAL base avatar in the current (or given) style + subject and lock it in as the img2img base reference — so every Agent avatar derives from it and they all share a consistent look. Requires an image provider. Returns a URL to show the user. Tip: do this after the user has chosen a style + type.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "get_avatar_style",
+      "source": "native",
+      "domain": "system",
+      "description": "Read the current global avatar appearance: the SUBJECT/type (axis B — robot/human/dragon/…), the art STYLE (axis A — Pixar 3D/anime/watercolor/…), and whether the img2img base reference is enabled (and customized). Empty values mean defaults (a friendly robot, Pixar 3D style).",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "get_default_models",
+      "source": "native",
+      "domain": "system",
+      "description": "Read the current platform DEFAULTS — the default model (and provider) for each model-bearing service (llm/embedding/image/scout/compacting/extraction) and the default provider for search/tts/stt. Use this to see what is already configured before changing anything.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "get_global_prompt",
+      "source": "native",
+      "domain": "system",
+      "description": "Read the current GLOBAL PROMPT — shared conduct rules / directives injected into EVERY Agent's system prompt. Always read this before set_global_prompt so you can append rather than overwrite.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "get_platform_config",
+      "source": "native",
+      "domain": "system",
+      "description": "Read the current Hivekeep platform configuration. Sensitive values are redacted.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "get_platform_logs",
+      "source": "native",
+      "domain": "system",
+      "description": "Query recent platform system logs. Logs are in-memory only, not persisted across restarts.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "get_setup_health",
+      "source": "native",
+      "domain": "system",
+      "description": "Run a full read-only HEALTH CHECK of the Hivekeep platform and get a prioritized rescue plan. CALL THIS FIRST whenever a user reports that something is broken, not working, or \"I set it up but nothing happens\", and at the start of any rescue / re-configuration. It returns: capability coverage for llm / embedding / image / search / tts / stt (does a VALID provider exist? is a default set?); every INVALID provider with its `lastError` (usually a bad/expired API key); STALE defaults — a configured default model/provider that no longer exists in its provider's live catalogue (or points at a missing/invalid provider); channel statuses (active/inactive/error with the last error); a public-URL / access-origin sanity check; and an `issues` array, sorted by severity, where each issue names the EXACT fix tool to call (e.g. request_provider_setup / test_provider for a bad key, set_default_model for a stale or missing default, enable_provider_capability + set_default_provider for a missing capability, test_channel for an inactive channel, update_platform_config for a wrong PUBLIC_URL). This tool only DIAGNOSES — apply the fixes with those tools.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "get_system_info",
+      "source": "native",
+      "domain": "system",
+      "description": "Get detailed host system info: CPU, RAM, disk, network, uptime, top processes, Docker.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "list_avatar_presets",
+      "source": "native",
+      "domain": "system",
+      "description": "List the suggested avatar STYLE presets (axis A) and SUBJECT/type presets (axis B) you can offer the user. The user can also pick \"Other\" and type their own. Apply a choice with set_avatar_style / set_avatar_subject (pass the preset's `prompt` text, or the user's free text).",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "list_models",
+      "source": "native",
+      "domain": "system",
+      "description": "List all available models across all providers. Optionally filter by capability (llm, image, embedding, search, rerank). Each model entry includes `providerId` (UUID), `providerSlug` (human-readable, stable, preferred for tool calls like spawn_self), and `providerName` (display name). When calling spawn_self/spawn_agent or any other tool needing a `provider_id`, pass the `providerSlug`.\nProviders that are currently failing (bad/expired key, unreachable endpoint) contribute no models, but they are NOT hidden: they are reported in the `invalidProviders` array with their `lastError` so you can explain why a model is missing and offer to fix the provider (re-enter the key, then re-test it) instead of assuming nothing is configured.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "list_platform_config_options",
+      "source": "native",
+      "domain": "system",
+      "description": "List all platform configuration options documented in .env.example, with section, default value, description, and current runtime value. Use before update_platform_config to discover what variables are available.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "list_provider_types",
+      "source": "native",
+      "domain": "system",
+      "description": "List every provider TYPE that can be configured (built-in + plugin), with its capabilities and where to get an API key. Optionally filter by capability (llm/embedding/image/search/tts/stt). Use this to propose providers to the user, then describe_provider_config + request_provider_setup to actually connect one.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "list_providers",
+      "source": "native",
+      "domain": "system",
+      "description": "List all configured AI providers with their capabilities. Use this to discover which providers are available before selecting models. When calling another tool that takes a `provider_id` (e.g. spawn_self), pass the `slug` field below — it is stable and human-readable.\nEvery configured provider is returned, including ones that are currently failing. Check `isValid`: when it is `false` the provider is configured but not working (usually a bad/expired API key or unreachable endpoint), and `lastError` holds the most recent failure message so you can diagnose it. A provider with `isValid: false` will not yield any usable models until it is fixed (re-enter the key, then re-test it).",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "prompt_secret",
+      "source": "native",
+      "domain": "system",
+      "description": "Open a SECURE POPUP for the user to enter a secret (token, password, key) that is stored in the vault under `key`. Use this for credentials that are not an AI-provider key (for those use request_provider_setup). The value goes straight to the vault — you never see it. This ends your turn; you resume when the user submits.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "request_channel_setup",
+      "source": "native",
+      "domain": "system",
+      "description": "Open a SECURE POPUP for the user to paste a messaging channel's credentials (e.g. a Discord or Telegram bot token), then create + activate the channel bound to an Agent. The token goes straight to the encrypted vault — you never see it; you get back whether activation succeeded. Ask the user which platform and which Agent first. This ends your turn; you resume when they submit.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "request_provider_setup",
+      "source": "native",
+      "domain": "system",
+      "description": "Open a SECURE POPUP for the user to paste the API key of a NEW provider, then configure + test it automatically. The key goes straight into the encrypted vault — you never see it; you get back only whether it worked. Call describe_provider_config first to learn the type. Pass non-secret fields (e.g. baseUrl) in `config`; the popup asks only for the secret field(s). This ends your turn; you resume when the user submits.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "reset_avatar_base",
+      "source": "native",
+      "domain": "system",
+      "description": "Reset the img2img base reference back to the bundled default (a neutral robot). Use if the user wants to undo a custom/generated base.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "restart_platform",
+      "source": "native",
+      "domain": "system",
+      "description": "Trigger a graceful restart of Hivekeep. Always use prompt_human() for user confirmation first.",
+      "readOnly": false,
+      "destructive": true
+    },
+    {
+      "name": "set_avatar_base_enabled",
+      "source": "native",
+      "domain": "system",
+      "description": "Enable or disable the img2img BASE reference for avatar generation. Enabled (default): avatars derive from a neutral base image for visual consistency (when the image model supports image-to-image). Disabled: avatars are always generated text-to-image.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "set_avatar_style",
+      "source": "native",
+      "domain": "system",
+      "description": "Set the GLOBAL avatar ART STYLE — how avatars are drawn (e.g. \"Pixar 3D\", \"anime\", \"watercolor\", \"heroic-fantasy oil painting\", \"pixel art\"). This is the rendering style, NOT what the avatar depicts (for that use set_avatar_subject). Tip: agree empirically — call generate_image to show an example, iterate, then lock it in. Empty string = default Pixar 3D style. Does not change existing avatars.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "set_avatar_subject",
+      "source": "native",
+      "domain": "system",
+      "description": "Set the GLOBAL avatar SUBJECT — what every Agent avatar depicts (e.g. \"a human character\", \"a dragon\", \"a cyborg\", \"an alien\", \"a cute animal\"). This is the subject, NOT the art style (for that use set_avatar_style). Note: a non-default subject forces text-to-image generation (the built-in image-to-image base is a robot, so it can only be tweaked, not turned into another creature). Empty string = the default friendly robot. Does not change existing avatars.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "set_default_model",
+      "source": "native",
+      "domain": "system",
+      "description": "Set the default MODEL (and its provider) for a model-bearing service: llm (chat), embedding (memory indexing), image (avatars/images), scout (cheap exploration), compacting (history summarization), extraction (memory extraction). For example: after connecting an embedding provider, set the default embedding model so the memory system uses it. For search/tts/stt (no model selection) use set_default_provider instead. Use list_models to find a valid model id + its providerSlug.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "set_default_provider",
+      "source": "native",
+      "domain": "system",
+      "description": "Set the default provider used for a capability (llm / embedding / image / search / tts / stt). For example, after connecting an embedding provider, make it the default so the memory system uses it.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "set_global_prompt",
+      "source": "native",
+      "domain": "system",
+      "description": "Set the GLOBAL PROMPT — conduct rules / preferences that ALL Agents must follow (injected into every Agent's system prompt). This REPLACES the whole value, so first call get_global_prompt and merge: keep existing rules and add the new ones. Use this when the user states cross-cutting preferences (tone, languages, do/don't rules).",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "test_channel",
+      "source": "native",
+      "domain": "system",
+      "description": "Test a configured messaging channel by (re)activating it and reporting whether it connects. Pass the channel id (from list_channels).",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "test_provider",
+      "source": "native",
+      "domain": "system",
+      "description": "Re-test an already-configured provider's credentials and update its validity status. Pass the provider id or slug. (To connect a NEW provider, use request_provider_setup instead.)",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "update_platform_config",
+      "source": "native",
+      "domain": "system",
+      "description": "Update a Hivekeep config value in the .env file. Restart required. Security-critical keys are blocked.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "cancel_task",
+      "source": "native",
+      "domain": "tasks",
+      "description": "Cancel a sub-Agent task that is pending or in progress.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "delete_run_learning",
+      "source": "native",
+      "domain": "tasks",
+      "description": "Delete a stale or incorrect learning from this cron. Use when you discover a previously saved learning is wrong or no longer applicable.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "get_task_detail",
+      "source": "native",
+      "domain": "tasks",
+      "description": "Get full details and message history of a task you spawned or were assigned.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "get_task_messages",
+      "source": "native",
+      "domain": "tasks",
+      "description": "Get a paginated view of a task's message history with content previews. Useful to inspect long-running task progress without loading full bodies into context. Each message returns a 200-char preview, the full content length, and tool call counts.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "list_active_queues",
+      "source": "native",
+      "domain": "tasks",
+      "description": "List all active concurrency groups (queues) with their current status: active count, queued count, and max concurrent limit.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "list_tasks",
+      "source": "native",
+      "domain": "tasks",
+      "description": "List tasks you spawned or were assigned, with filters and pagination. Returns lightweight summaries (id, title, status, kind, agent slugs, timing, duration_ms). Use get_task_detail(id) for full task details, or get_task_messages(id, limit, offset) for paginated message history. Default limit is 20, max 100.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "notify",
+      "source": "native",
+      "domain": "tasks",
+      "description": "Send a notification to the user (bell icon + external channels if configured).",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "prompt_human",
+      "source": "native",
+      "domain": "tasks",
+      "description": "Prompt the user with a question and wait for their reply. Choose the prompt_type that fits: `confirm` (yes/no), `select` (one of N), `multi_select` (any of N), or `text` (free-form answer). On a ticket task this is the canonical way to ask the user something — the task is suspended with a yellow \"awaiting input\" badge on the ticket until they answer. Not available in cron tasks.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "report_to_parent",
+      "source": "native",
+      "domain": "tasks",
+      "description": "Send a message or intermediate result to the parent Agent.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "request_input",
+      "source": "native",
+      "domain": "tasks",
+      "description": "Ask the parent Agent or the human user (when the task is linked to a ticket) for clarification or a decision. The task is suspended until the response arrives — DO NOT emit any further tool calls in this turn. Limited calls per task.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "respond_to_task",
+      "source": "native",
+      "domain": "tasks",
+      "description": "Answer a clarification request from a sub-Agent. Triggers a new LLM turn on the sub-Agent.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "save_run_learning",
+      "source": "native",
+      "domain": "tasks",
+      "description": "Save a lesson learned during this cron run. This learning will be shown to future runs of this same cron, helping avoid repeated mistakes and refine methods. Use this when you discover something unexpected about the environment, a command that works differently than expected, a recovery strategy that succeeded, or a more efficient approach.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "scout",
+      "source": "native",
+      "domain": "tasks",
+      "description": "Delegate heavy, READ-ONLY exploration (searching a codebase, mapping files, gathering web context) to a fast, cheap scout model and BLOCK until it returns a digest. Use this instead of grinding through dozens of your own read/grep/browse steps. The scout runs with a read-only toolset (grep, read_file, list_directory, web_search, browse_url, extract_links) and cannot write, spawn, or scout further. Your turn pauses until the scout reports back — DO NOT emit any further tool calls on this turn. The scout's digest arrives as your next message and becomes this call's result.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "spawn_agent",
+      "source": "native",
+      "domain": "tasks",
+      "description": "Spawn another Agent as a sub-Agent for a specific task. Your current turn ends immediately after spawning.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "spawn_self",
+      "source": "native",
+      "domain": "tasks",
+      "description": "Spawn a sub-Agent copy of yourself with a specific task. Your current turn ends immediately after spawning.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "task_todos",
+      "source": "native",
+      "domain": "tasks",
+      "description": "Set or update the structured plan for this task. Pass the FULL list each call — this replaces the previous list. **Use for non-trivial multi-step work** (≥3 distinct steps, complex refactors, multi-file changes): plan up-front, mark items in_progress as you start them (at most ONE in_progress at a time), and completed AS SOON AS each finishes (never batch completions at the end). Skip for trivial single-step tasks. Capped at 30 items.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "think",
+      "source": "native",
+      "domain": "tasks",
+      "description": "Record a thought to help you reason about the current problem. **No side effects** — does not read, write, or call out to anything. Use it when you need to plan, brainstorm alternatives, sanity-check a hypothesis, or untangle a debugging session before committing to concrete tool calls. Common cases: after a failing test, before designing a refactor, when picking between several implementation paths, when results don't match your expectation. Does NOT replace `prompt_human` — use that to ask the user a real question.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "update_task_status",
+      "source": "native",
+      "domain": "tasks",
+      "description": "Update task status. \"completed\" or \"failed\" finalizes the task.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "create_invitation",
+      "source": "native",
+      "domain": "users",
+      "description": "Generate an invitation link for a new user to join the platform.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "get_user",
+      "source": "native",
+      "domain": "users",
+      "description": "Get details of a specific platform user by ID or pseudonym.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "list_users",
+      "source": "native",
+      "domain": "users",
+      "description": "List all platform users with pseudonym, name, language, and role.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "create_secret",
+      "source": "native",
+      "domain": "vault",
+      "description": "Create a new encrypted secret. Errors if key already exists — use update_secret instead.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "create_vault_entry",
+      "source": "native",
+      "domain": "vault",
+      "description": "Create a typed vault entry (text, credential, card, note, identity, or custom type). Encrypted at rest.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "create_vault_type",
+      "source": "native",
+      "domain": "vault",
+      "description": "Create a custom vault entry type with a defined field schema.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "delete_secret",
+      "source": "native",
+      "domain": "vault",
+      "description": "Delete a secret you created. Cannot delete admin-created secrets.",
+      "readOnly": false,
+      "destructive": true
+    },
+    {
+      "name": "get_secret",
+      "source": "native",
+      "domain": "vault",
+      "description": "Get the placeholder for a Vault secret. Returns {{secret:KEY}} — insert it verbatim in tool arguments (HTTP headers, shell commands, file contents) and the real value is substituted at execution time. You never see the raw value. For shell/scripts, pass it as an environment variable: `KEY={{secret:KEY}} <command>`.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "get_vault_attachment",
+      "source": "native",
+      "domain": "vault",
+      "description": "Download a vault attachment as base64.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "get_vault_entry",
+      "source": "native",
+      "domain": "vault",
+      "description": "Retrieve a typed vault entry by key. Never include sensitive values in responses.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "redact_secret_leak",
+      "source": "native",
+      "domain": "vault",
+      "description": "Scrub a leaked secret from the conversation history. Provide the VAULT KEY (never the value): every occurrence of that secret's value — in message contents, tool calls/results, and compacting summaries, across all conversations — is replaced with the {{secret:KEY}} placeholder. If the leaked secret is not in the vault yet (e.g. the user pasted it in chat), store it first with create_secret, then call this.",
+      "readOnly": false,
+      "destructive": true
+    },
+    {
+      "name": "reveal_secret",
+      "source": "native",
+      "domain": "vault",
+      "description": "Ask the user for permission to see a secret's RAW value. Use only when the placeholder genuinely cannot work (rare — placeholders cover tool args, shell env, file contents, and base64/urlencode transforms). The user sees your reason and approves or denies; your turn ends and resumes with their decision. If approved, the value is visible for that turn ONLY and is automatically redacted from the history afterwards. If denied, do not ask again — work with the placeholder.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "search_secrets",
+      "source": "native",
+      "domain": "vault",
+      "description": "Search secrets by key or description. Returns metadata and the {{secret:KEY}} placeholders, never values — insert a placeholder verbatim in tool arguments to use the secret.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "update_secret",
+      "source": "native",
+      "domain": "vault",
+      "description": "Update an existing secret value. Errors if key does not exist.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "list_stt_models",
+      "source": "native",
+      "domain": "voice",
+      "description": "List transcription models exposed by configured STT providers. Pass `provider_slug` to limit to one provider; omit to scan every configured STT provider. Use the `model_id` from this output as optional input to `transcribe_audio` (when omitted, the provider picks its default model).",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "list_stt_providers",
+      "source": "native",
+      "domain": "voice",
+      "description": "List configured STT (speech-to-text) providers with their capabilities (supportsLanguageHint, supportsAutoDetectLanguage, supportsDiarization, supportsTimestamps, supportsPromptBiasing, supportedAudioFormats). The entry with `isDefault: true` is what `transcribe_audio` uses when no `provider_slug` is passed.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "list_tts_providers",
+      "source": "native",
+      "domain": "voice",
+      "description": "List configured TTS providers with their capabilities (supportsAnswer-style flags: supportsStreaming, supportsSSML, supportsInstructions, supportsSpeedControl, supportsLanguageOverride, supportedFormats). The entry with `isDefault: true` is what `text_to_speech` uses when no `provider_slug` is passed. Call this before `list_voices` if you need a specific capability.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "list_voices",
+      "source": "native",
+      "domain": "voice",
+      "description": "List voices across configured TTS providers. Returns the voice catalogue each provider exposes (catalog is fetched live from the upstream — no host-side caching today). Pass `provider_slug` to scope to one provider. Pass `language` to filter by BCP 47 prefix (e.g. \"fr\" matches \"fr-FR\"). Use the `voice_id` from this output as input to `text_to_speech`.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "text_to_speech",
+      "source": "native",
+      "domain": "voice",
+      "description": "Synthesize speech audio from text. Returns a file_id + URL that can be attached to a reply (channel vocal message, file share, …). Voice is mandatory — call `list_voices` first if you don't know what is available. Pass `provider_slug` to override the global default; otherwise the configured default TTS provider is used (the voice_id encodes which model it binds to, so cross-provider mismatch is impossible).",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "transcribe_audio",
+      "source": "native",
+      "domain": "voice",
+      "description": "Transcribe an audio file to text. The file must already exist in storage — pass its `file_id` (audio attachments from channels, user uploads, or previous `text_to_speech` calls all qualify). Pass `provider_slug` to override the global default. `model_id` is optional: omit for the provider's default transcription model, set it to pick a specific one (call `list_stt_models` to discover available ids).",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "create_webhook",
+      "source": "native",
+      "domain": "webhooks",
+      "description": "Create an incoming webhook endpoint with optional payload filter. The returned token is shown only once.",
+      "readOnly": false,
+      "destructive": false
+    },
+    {
+      "name": "delete_webhook",
+      "source": "native",
+      "domain": "webhooks",
+      "description": "Delete a webhook permanently.",
+      "readOnly": false,
+      "destructive": true
+    },
+    {
+      "name": "list_webhooks",
+      "source": "native",
+      "domain": "webhooks",
+      "description": "List all webhooks for this Agent with their filter configuration. Tokens are not included.",
+      "readOnly": true,
+      "destructive": false
+    },
+    {
+      "name": "update_webhook",
+      "source": "native",
+      "domain": "webhooks",
+      "description": "Update a webhook (name, description, active status, or payload filter). Set filter_mode to \"simple\" with filter_field and filter_allowed_values to filter payloads. Set filter_mode to null to disable filtering.",
+      "readOnly": false,
+      "destructive": false
+    }
+  ]
+}
